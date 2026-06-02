@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Планировщик задач</h1>
+    <p>Приложение для создания и хранения списка задач</p>
+  </header>
+
+  <main class="container">
+    <section class="block">
+      <h2 id="formTitle">Добавление задачи</h2>
+
+      <form id="taskForm">
+        <input type="hidden" id="editId">
+
+        <div class="form-row">
+          <label for="title">Название задачи *</label>
+          <input type="text" id="title" placeholder="Введите название">
+          <span class="error" id="titleError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Описание</label>
+          <textarea id="description" placeholder="Введите описание"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="date">Дата выполнения *</label>
+          <input type="date" id="date">
+          <span class="error" id="dateError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="priority">Приоритет</label>
+          <select id="priority">
+            <option value="low">Низкий</option>
+            <option value="medium">Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="status">Статус</label>
+          <select id="status">
+            <option value="planned">Запланирована</option>
+            <option value="work">В работе</option>
+            <option value="done">Завершена</option>
+          </select>
+        </div>
+
+        <div class="buttons">
+          <button type="submit">Сохранить</button>
+          <button type="button" id="clearForm">Очистить</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="block">
+      <h2>Поиск и фильтры</h2>
+
+      <div class="filters">
+        <div class="form-row">
+          <label for="search">Поиск по названию</label>
+          <input type="text" id="search" placeholder="Поиск...">
+        </div>
+
+        <div class="form-row">
+          <label for="filterStatus">Фильтр по статусу</label>
+          <select id="filterStatus">
+            <option value="all">Все</option>
+            <option value="planned">Запланирована</option>
+            <option value="work">В работе</option>
+            <option value="done">Завершена</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="filterPriority">Фильтр по приоритету</label>
+          <select id="filterPriority">
+            <option value="all">Все</option>
+            <option value="low">Низкий</option>
+            <option value="medium">Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="sort">Сортировка</label>
+          <select id="sort">
+            <option value="date">По дате</option>
+            <option value="priority">По приоритету</option>
+            <option value="title">По алфавиту</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="list-top">
+        <h2>Список задач</h2>
+        <button type="button" id="deleteDone">Удалить завершенные</button>
+      </div>
+
+      <div class="stats">
+        <span>Всего: <b id="countAll">0</b></span>
+        <span>Запланировано: <b id="countPlanned">0</b></span>
+        <span>В работе: <b id="countWork">0</b></span>
+        <span>Завершено: <b id="countDone">0</b></span>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
